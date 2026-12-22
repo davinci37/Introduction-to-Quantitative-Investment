@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-d5b4e69c7e37b49c6591bcc5116dd748.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-816dd27da671f9fba5c49f66be31298f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e72e62358b5161a71f4c5511b416ed02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -404,6 +404,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./第5章 债券量化 第4节 风险控制.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">第5章 债券量化 第4节 风险控制</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./第5章 债券量化 第5节 可转债.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第5章 债券量化 第5节 可转债</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -766,9 +772,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#智能体与工具调用让模型操作-r-环境" id="toc-智能体与工具调用让模型操作-r-环境" class="nav-link" data-scroll-target="#智能体与工具调用让模型操作-r-环境">4.智能体与工具调用：让模型操作 R 环境</a></li>
   <li><a href="#嵌入与-rag让模型访问私有知识" id="toc-嵌入与-rag让模型访问私有知识" class="nav-link" data-scroll-target="#嵌入与-rag让模型访问私有知识">5.嵌入与 RAG：让模型访问私有知识</a></li>
   </ul></li>
-  <li><a href="#一ellmer-包" id="toc-一ellmer-包" class="nav-link" data-scroll-target="#一ellmer-包">一、ellmer 包</a></li>
-  <li><a href="#核心功能概览" id="toc-核心功能概览" class="nav-link" data-scroll-target="#核心功能概览">1.核心功能概览</a>
+  <li><a href="#一ellmer-包" id="toc-一ellmer-包" class="nav-link" data-scroll-target="#一ellmer-包">一、ellmer 包</a>
   <ul class="collapse">
+  <li><a href="#核心功能概览" id="toc-核心功能概览" class="nav-link" data-scroll-target="#核心功能概览">1.核心功能概览</a></li>
   <li><a href="#安装与配置以deepseek为例" id="toc-安装与配置以deepseek为例" class="nav-link" data-scroll-target="#安装与配置以deepseek为例">2.安装与配置（以DeepSeek为例）</a></li>
   <li><a href="#deepseek-接口" id="toc-deepseek-接口" class="nav-link" data-scroll-target="#deepseek-接口">3.DeepSeek 接口</a></li>
   <li><a href="#应用案例" id="toc-应用案例" class="nav-link" data-scroll-target="#应用案例">4.应用案例：</a></li>
@@ -782,9 +788,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#调试请求" id="toc-调试请求" class="nav-link" data-scroll-target="#调试请求">4. 调试请求</a></li>
   <li><a href="#httr经典方式" id="toc-httr经典方式" class="nav-link" data-scroll-target="#httr经典方式">5.httr：经典方式</a></li>
   <li><a href="#curl最底层方式" id="toc-curl最底层方式" class="nav-link" data-scroll-target="#curl最底层方式">6.curl：最底层方式</a></li>
-  </ul></li>
   <li><a href="#非标准端点与认证" id="toc-非标准端点与认证" class="nav-link" data-scroll-target="#非标准端点与认证">7.非标准端点与认证</a></li>
   <li><a href="#常见问题与最佳实践" id="toc-常见问题与最佳实践" class="nav-link" data-scroll-target="#常见问题与最佳实践">8.常见问题与最佳实践</a></li>
+  </ul></li>
   <li><a href="#三ollama" id="toc-三ollama" class="nav-link" data-scroll-target="#三ollama">三、Ollama</a>
   <ul class="collapse">
   <li><a href="#核心优势" id="toc-核心优势" class="nav-link" data-scroll-target="#核心优势">1.核心优势</a></li>
@@ -831,6 +837,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#第二步在r中实现距离计算" id="toc-第二步在r中实现距离计算" class="nav-link" data-scroll-target="#第二步在r中实现距离计算">2.第二步：在R中实现距离计算</a></li>
   <li><a href="#第三步嵌入模型的选择指南" id="toc-第三步嵌入模型的选择指南" class="nav-link" data-scroll-target="#第三步嵌入模型的选择指南">3.第三步：嵌入模型的选择指南</a></li>
   <li><a href="#完整工作流示例" id="toc-完整工作流示例" class="nav-link" data-scroll-target="#完整工作流示例">4.完整工作流示例</a></li>
+  </ul></li>
+  <li><a href="#八ragnar包" id="toc-八ragnar包" class="nav-link" data-scroll-target="#八ragnar包">八、ragnar包</a>
+  <ul class="collapse">
+  <li><a href="#核心设计理念" id="toc-核心设计理念" class="nav-link" data-scroll-target="#核心设计理念">1.核心设计理念</a></li>
+  <li><a href="#核心功能模块与关键函数" id="toc-核心功能模块与关键函数" class="nav-link" data-scroll-target="#核心功能模块与关键函数">2.核心功能模块与关键函数</a></li>
+  <li><a href="#综合应用案例" id="toc-综合应用案例" class="nav-link" data-scroll-target="#综合应用案例">3.综合应用案例</a></li>
+  <li><a href="#小结-1" id="toc-小结-1" class="nav-link" data-scroll-target="#小结-1">4.小结</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -944,9 +957,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="一ellmer-包" class="level2">
 <h2 class="anchored" data-anchor-id="一ellmer-包">一、ellmer 包</h2>
 <p><code>ellmer</code> 是 Posit 团队为 R 语言打造的 LLM 统一接口包，它让 R 用户能用一套语法调用十余种大模型，并无缝融入数据分析工作流。</p>
-</section>
-<section id="核心功能概览" class="level2">
-<h2 class="anchored" data-anchor-id="核心功能概览">1.核心功能概览</h2>
+<section id="核心功能概览" class="level3">
+<h3 class="anchored" data-anchor-id="核心功能概览">1.核心功能概览</h3>
 <ul>
 <li><p><strong>统一的多模型接口</strong>：<code>ellmer</code> 通过 <code>chat_*()</code> 系列函数屏蔽了不同厂商 API 的差异，覆盖 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Ollama 等主流服务商。切换模型只需更换函数名，代码其余部分几乎不变。</p></li>
 <li><p><strong>流式输出（Streaming）</strong>：支持逐字逐句接收回复，在控制台或 Shiny 应用中都能获得类似 ChatGPT 的实时体验。</p></li>
@@ -955,6 +967,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>异步与并发</strong>：<code>$chat_async()</code> 和 <code>$stream_async()</code> 返回 Promise 对象，适合批量并行处理大量 LLM 请求，显著提升吞吐效率。</p></li>
 <li><p><strong>生态协同</strong>：<code>ellmer</code> 是 Posit AI 工具链的入口，可与 <code>vitals</code>（模型评估）、<code>ragnar</code>（RAG）、<code>shinychat</code>（Shiny 聊天应用）、<code>mcptools</code>（MCP 协议）等包配合使用。</p></li>
 </ul>
+</section>
 <section id="安装与配置以deepseek为例" class="level3">
 <h3 class="anchored" data-anchor-id="安装与配置以deepseek为例">2.安装与配置（以DeepSeek为例）</h3>
 <p><strong>安装</strong>（CRAN 正式版）：</p>
@@ -1328,9 +1341,8 @@ DEEPSEEK_API_KEY="你的密钥"
 <li>需要精确控制底层连接行为。</li>
 </ul>
 </section>
-</section>
-<section id="非标准端点与认证" class="level2">
-<h2 class="anchored" data-anchor-id="非标准端点与认证">7.非标准端点与认证</h2>
+<section id="非标准端点与认证" class="level3">
+<h3 class="anchored" data-anchor-id="非标准端点与认证">7.非标准端点与认证</h3>
 <p>不同厂商的 API 并不完全兼容 OpenAI。例如 Anthropic Claude 使用 <code>x-api-key</code> 和 <code>anthropic-version</code>，端点和请求体也不同：</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(httr2)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1378,8 +1390,8 @@ DEEPSEEK_API_KEY="你的密钥"
 <span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(result<span class="sc">$</span>choices[[<span class="dv">1</span>]]<span class="sc">$</span>message<span class="sc">$</span>content)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>如果本地服务不需要认证，可以不加 <code>Authorization</code> 头；如果需要，则按服务要求添加。</p>
 </section>
-<section id="常见问题与最佳实践" class="level2">
-<h2 class="anchored" data-anchor-id="常见问题与最佳实践">8.常见问题与最佳实践</h2>
+<section id="常见问题与最佳实践" class="level3">
+<h3 class="anchored" data-anchor-id="常见问题与最佳实践">8.常见问题与最佳实践</h3>
 <ul>
 <li><p><strong>密钥不要硬编码，</strong>使用环境变量或 <code>.Renviron</code>。</p></li>
 <li><p><strong>优先使用 httr2。</strong>httr2 的管道风格、重试、错误处理和流式支持更现代。httr 适合旧代码，curl 适合底层调试。</p></li>
@@ -1394,6 +1406,7 @@ DEEPSEEK_API_KEY="你的密钥"
 <li><p><strong>生产环境建议封装：</strong>把 base URL、模型名、认证方式、超时、重试、错误解析封装成函数，避免每次重复写请求代码。</p></li>
 </ul>
 <p>总之，直接通过 HTTP 调用 LLM API 的最大优势是灵活：你可以访问任何端点、使用任何认证方式、调试任何请求细节。</p>
+</section>
 </section>
 <section id="三ollama" class="level2">
 <h2 class="anchored" data-anchor-id="三ollama">三、Ollama</h2>
@@ -2118,6 +2131,152 @@ DEEPSEEK_API_KEY="你的密钥"
 <span id="cb41-30"><a href="#cb41-30" aria-hidden="true" tabindex="-1"></a>similarities <span class="ot">&lt;-</span> similarity_df[target_text, ]</span>
 <span id="cb41-31"><a href="#cb41-31" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(similarities)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>计算语义距离时，<strong>余弦相似度</strong>是首选。模型选择需要综合考虑<strong>任务语言、精度和效率</strong>。你可以用 <code>rollama</code> 快速生成嵌入，再用基础R函数或 <code>text2vec</code> 等包进行高效的距离计算。</p>
+</section>
+</section>
+<section id="八ragnar包" class="level2">
+<h2 class="anchored" data-anchor-id="八ragnar包">八、ragnar包</h2>
+<p><code>ragnar</code> 是 R 语言中一个为构建检索增强生成（RAG） 工作流而设计的 tidy 工具包。它的核心理念是透明与可控，不把 RAG 封装成黑箱，而是让你能清晰检查每一个中间步骤的产出，从而构建可信的 RAG 系统。该包目前的最新稳定版本为 0.3.0，要求 R ≥ 4.3.0。</p>
+<section id="核心设计理念" class="level3">
+<h3 class="anchored" data-anchor-id="核心设计理念">1.核心设计理念</h3>
+<p>ragnar 的设计哲学与 tidyverse 一脉相承：每一步操作都对应清晰的函数，中间结果（如分块后的文本、检索得分）都是可检查的 tibble 或数据框。这意味着当 RAG 系统表现不佳时，你可以回溯到“文档转换”“分块”“嵌入”或“检索”任何一个环节去定位问题，而不是面对一个无法调试的黑盒。</p>
+</section>
+<section id="核心功能模块与关键函数" class="level3">
+<h3 class="anchored" data-anchor-id="核心功能模块与关键函数">2.核心功能模块与关键函数</h3>
+<p>一个典型的 ragnar 工作流可以概括为 “摄取 → 分块 → 嵌入/存储 → 检索 → 增强生成” 五个阶段。</p>
+<section id="文档摄取与转换" class="level4">
+<h4 class="anchored" data-anchor-id="文档摄取与转换">2.1.文档摄取与转换</h4>
+<p>ragnar 借助 <code>MarkItDown</code> 将多种格式统一转为 Markdown，支持的输入包括 网页、PDF、Office 文档、图片（OCR）甚至 YouTube 视频转录文本。</p>
+<ul>
+<li><code>read_as_markdown()</code>：核心转换函数，接受文件路径或 URL，输出结构化的 Markdown 文档对象。</li>
+<li><code>ragnar_find_links()</code>：从一个起始网页发现并收集同域下的所有链接，方便批量摄取整个站点。</li>
+</ul>
+</section>
+<section id="语义感知分块" class="level4">
+<h4 class="anchored" data-anchor-id="语义感知分块">2.2.语义感知分块</h4>
+<p>分块质量直接影响检索效果。<code>markdown_chunk()</code> 的设计目标是在语义边界处切分，并自动将每个块与其所属的标题（heading）关联起来，作为上下文的一部分保留。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>chunks <span class="ot">&lt;-</span> page <span class="sc">|&gt;</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_as_markdown</span>() <span class="sc">|&gt;</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">markdown_chunk</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>在需要精确控制时，你可以通过 <code>segment_by_heading_levels</code> 参数按特定标题层级切分（例如把每个 H3 标题下的内容作为一个独立块），这在处理结构规整的网页（如工作坊列表）时非常有效。</p>
+</section>
+<section id="嵌入生成与-duckdb-存储" class="level4">
+<h4 class="anchored" data-anchor-id="嵌入生成与-duckdb-存储">2.3.嵌入生成与 DuckDB 存储</h4>
+<p>ragnar 默认使用 DuckDB 作为本地存储后端，无需额外部署向量数据库即可开始工作。</p>
+<ul>
+<li><code>ragnar_store_create()</code>：创建或连接一个 <code>RagnarStore</code>。关键参数 <code>embed</code> 是一个函数，指定用哪个模型生成嵌入向量。</li>
+<li><code>ragnar_store_insert()</code>：将分块后的数据框插入存储，自动为每个块计算并保存嵌入向量。</li>
+<li><code>ragnar_store_build_index()</code>：为存储构建检索索引，这是后续向量搜索和关键词搜索的前提。</li>
+</ul>
+<p>嵌入提供方方面，ragnar 支持 OpenAI（<code>embed_openai()</code>）、Ollama（<code>embed_ollama()</code>，适合本地/离线场景），以及 Azure OpenAI 和 Snowflake Cortex。</p>
+</section>
+<section id="混合检索" class="level4">
+<h4 class="anchored" data-anchor-id="混合检索">2.4.混合检索</h4>
+<p><code>ragnar_retrieve()</code> 是高层检索入口，它同时执行向量相似度搜索（VSS）和 BM25 关键词搜索，然后对结果去重和去重叠（<code>chunks_deoverlap()</code>）。</p>
+<p>这种混合策略的动机很实际：向量搜索擅长捕捉概念相似的表述，而 BM25 在匹配精确的错误码、产品名、文件名或代码符号时表现更好，两者互补。你也可以分别调用 <code>ragnar_retrieve_vss()</code> 和 <code>ragnar_retrieve_bm25()</code> 来单独检查两条检索路径的效果。</p>
+</section>
+<section id="与-ellmer-集成让-llm-按需检索" class="level4">
+<h4 class="anchored" data-anchor-id="与-ellmer-集成让-llm-按需检索">2.5.与 <code>ellmer</code> 集成：让 LLM 按需检索</h4>
+<p>ragnar 与 tidyverse 的 LLM 交互包 <code>ellmer</code> 深度集成。通过 <code>ragnar_register_tool_retrieve()</code>，你可以将检索能力注册为 <code>ellmer</code> 聊天对象的一个“工具”，LLM 会在回答问题时自主决定何时调用检索，并将检索到的块作为上下文来生成答案。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>chat <span class="ot">&lt;-</span> ellmer<span class="sc">::</span><span class="fu">chat_openai</span>(</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">system_prompt =</span> <span class="st">"回答时仅使用检索工具返回的信息。如果文档中没有答案，请如实说明。"</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ragnar_register_tool_retrieve</span>(chat, store, <span class="at">top_k =</span> <span class="dv">5</span>)</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>chat<span class="sc">$</span><span class="fu">chat</span>(<span class="st">"如何在 R 中按条件筛选数据框？"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="新版本的改进" class="level4">
+<h4 class="anchored" data-anchor-id="新版本的改进">2.6.新版本的改进</h4>
+<ul>
+<li>并行摄取：<code>ragnar_store_ingest()</code> 利用 <code>mirai</code> 并行化文档准备步骤（读取、分块、嵌入），大幅提升大规模语料的摄取速度。</li>
+<li>多查询检索：<code>ragnar_retrieve()</code> 现在可以接受一个查询向量，允许你同时传入语义导向和关键词导向的查询，并自动去重。</li>
+<li>MCP 服务：<code>mcp_serve_store()</code> 可以将 RagnarStore 暴露为 MCP 工具，供外部 MCP 客户端（如 Claude Code、Codex CLI）直接查询。</li>
+</ul>
+</section>
+</section>
+<section id="综合应用案例" class="level3">
+<h3 class="anchored" data-anchor-id="综合应用案例">3.综合应用案例</h3>
+<p>下面以 InfoWorld 教程中的“Workshops for Ukraine”场景为基础，展示一个从零构建的完整 RAG 应用。目标：用户能用自然语言询问“有哪些提升 R 数据可视化技能的工作坊？”，系统从工作坊网页中检索相关段落并生成带依据的回答。</p>
+<section id="步骤-1环境准备" class="level4">
+<h4 class="anchored" data-anchor-id="步骤-1环境准备">步骤 1：环境准备</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装核心包（建议使用开发版本以获得最新功能）</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="fu">c</span>(<span class="st">"tidyverse/ragnar"</span>, <span class="st">"tidyverse/ellmer"</span>))</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ragnar)</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stringr)</span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 配置 OpenAI API 密钥（embedding 和 chat 都需要）</span></span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">OPENAI_API_KEY =</span> <span class="st">"your-api-key-here"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="步骤-2摄取文档并语义分块" class="level4">
+<h4 class="anchored" data-anchor-id="步骤-2摄取文档并语义分块">步骤 2：摄取文档并语义分块</h4>
+<p>工作坊列表页面结构规整，每个工作坊对应一个 H3 标题。利用这一结构进行按标题层级分块，可以确保每个块恰好对应一个工作坊的描述，避免跨工作坊的语义混杂。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>workshop_url <span class="ot">&lt;-</span> <span class="st">"https://sites.google.com/view/dariia-mykhailyshyna/main/r-workshops-for-ukraine"</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>ukraine_chunks <span class="ot">&lt;-</span> workshop_url <span class="sc">|&gt;</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_as_markdown</span>() <span class="sc">|&gt;</span></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">markdown_chunk</span>(</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">target_size =</span> <span class="cn">NA</span>,                <span class="co"># 不按固定大小切分，完全由标题层级决定</span></span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">segment_by_heading_levels =</span> <span class="dv">3</span>    <span class="co"># 在 H3 处切分，每个工作坊成一个块</span></span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_starts</span>(text, <span class="st">"### "</span>))   <span class="co"># 保留真正的工作坊条目</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>此时 <code>ukraine_chunks</code> 是一个数据框，每行是一个工作坊的文本，同时携带了 <code>context</code>（所属标题）等元信息。</p>
+</section>
+<section id="步骤-3创建-store嵌入并建索引" class="level4">
+<h4 class="anchored" data-anchor-id="步骤-3创建-store嵌入并建索引">步骤 3：创建 Store、嵌入并建索引</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>store <span class="ot">&lt;-</span> <span class="fu">ragnar_store_create</span>(</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">location =</span> <span class="st">"ukraine_workshops.duckdb"</span>,</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">embed =</span> \(x) ragnar<span class="sc">::</span><span class="fu">embed_openai</span>(x, <span class="at">model =</span> <span class="st">"text-embedding-3-small"</span>)</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ragnar_store_insert</span>(store, ukraine_chunks)</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ragnar_store_build_index</span>(store)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ragnar_store_insert()</code> 在写入块的同时自动生成嵌入向量；<code>ragnar_store_build_index()</code> 构建检索所需的索引，这一步不能遗漏，否则检索将无法返回结果。</p>
+</section>
+<section id="步骤-4检索并检查中间结果" class="level4">
+<h4 class="anchored" data-anchor-id="步骤-4检索并检查中间结果">步骤 4：检索并检查中间结果</h4>
+<p>在接入 LLM 之前，先直接检索并亲眼确认返回的块是否相关。这是 ragnar“透明”理念的直接体现。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>query <span class="ot">&lt;-</span> <span class="st">"哪些工作坊可以帮助提升 R 数据可视化技能？"</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>retrieved <span class="ot">&lt;-</span> <span class="fu">ragnar_retrieve</span>(store, query, <span class="at">top_k =</span> <span class="dv">3</span>)</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 检查检索到的块：来源、得分、文本内容</span></span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>retrieved <span class="sc">|&gt;</span></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(origin, cosine_distance, bm25, text) <span class="sc">|&gt;</span></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">width =</span> <span class="cn">Inf</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ragnar_retrieve()</code> 返回的 tibble 包含 <code>cosine_distance</code>（向量距离）、<code>bm25</code>（关键词得分）以及原始文本，你可以据此判断检索质量。如果结果不理想，应回到步骤 2 调整分块策略，或检查文档转换质量。</p>
+</section>
+<section id="步骤-5接入-llm-生成有依据的回答" class="level4">
+<h4 class="anchored" data-anchor-id="步骤-5接入-llm-生成有依据的回答">步骤 5：接入 LLM 生成有依据的回答</h4>
+<p>最后，将检索能力注册为 <code>ellmer</code> 聊天对象的工具，让 LLM 在回答时自主调用检索，并基于返回的块生成答案。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>chat <span class="ot">&lt;-</span> ellmer<span class="sc">::</span><span class="fu">chat_openai</span>(</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">system_prompt =</span> <span class="fu">paste</span>(</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"你是一个 R 工作坊助手。"</span>,</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"回答时仅使用检索工具返回的信息。"</span>,</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"在回答中注明所依据的工作坊名称或来源链接。"</span>,</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"如果检索结果不足以回答问题，请明确说明。"</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"gpt-4.1-mini"</span></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ragnar_register_tool_retrieve</span>(chat, store, <span class="at">top_k =</span> <span class="dv">5</span>)</span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>response <span class="ot">&lt;-</span> chat<span class="sc">$</span><span class="fu">chat</span>(query)</span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(response)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>当 <code>ragnar_register_tool_retrieve()</code> 被调用后，<code>ellmer</code> 会在适当时机触发对 <code>store</code> 的检索，并将结果喂给模型。系统提示中的“仅使用检索结果”和“注明来源”约束，有助于降低幻觉风险，并使回答可追溯。</p>
+</section>
+</section>
+<section id="小结-1" class="level3">
+<h3 class="anchored" data-anchor-id="小结-1">4.小结</h3>
+<p><code>ragnar</code> 的价值在于它把 RAG 从“一次调用”拆解为一条可观察、可干预的管道：文档如何被转换、块如何切分、嵌入用哪个模型、检索分数如何分布、最终模型看到了什么——每一个环节都有对应的函数和返回值可供检查。这使得构建和调试 RAG 系统从依赖直觉的黑盒实验，转变为可以系统性归因和改进的工程实践。上述案例展示了最小可工作的完整闭环，实际部署时还可以在此基础上叠加元数据过滤（如按部门或版本筛选）、用 <code>ragnar_store_inspect()</code> 或 Embedding Atlas 可视化探索嵌入空间，以及通过 <code>mcp_serve_store()</code> 将存储暴露给外部工具。</p>
 
 
 </section>
