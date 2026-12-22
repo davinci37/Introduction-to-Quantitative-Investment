@@ -74,7 +74,7 @@ R 与大模型的交互方式已相当成熟，形成了从**统一接口包**�
 
 `ellmer` 是 Posit 团队为 R 语言打造的 LLM 统一接口包，它让 R 用户能用一套语法调用十余种大模型，并无缝融入数据分析工作流。
 
-## 1.核心功能概览
+### 1.核心功能概览
 
 -   **统一的多模型接口**：`ellmer` 通过 `chat_*()` 系列函数屏蔽了不同厂商 API 的差异，覆盖 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Ollama 等主流服务商。切换模型只需更换函数名，代码其余部分几乎不变。
 
@@ -512,7 +512,7 @@ cat(result$choices[[1]]$message$content)
 -   调试代理、TLS、HTTP 版本；
 -   需要精确控制底层连接行为。
 
-## 7.非标准端点与认证
+### 7.非标准端点与认证
 
 不同厂商的 API 并不完全兼容 OpenAI。例如 Anthropic Claude 使用 `x-api-key` 和 `anthropic-version`，端点和请求体也不同：
 
@@ -569,7 +569,7 @@ cat(result$choices[[1]]$message$content)
 
 如果本地服务不需要认证，可以不加 `Authorization` 头；如果需要，则按服务要求添加。
 
-## 8.常见问题与最佳实践
+### 8.常见问题与最佳实践
 
 -   **密钥不要硬编码，**使用环境变量或 `.Renviron`。
 
@@ -1296,3 +1296,219 @@ print(similarities)
 ```
 
 计算语义距离时，**余弦相似度**是首选。模型选择需要综合考虑**任务语言、精度和效率**。你可以用 `rollama` 快速生成嵌入，再用基础R函数或 `text2vec` 等包进行高效的距离计算。
+
+
+
+## 八、ragnar包
+
+
+`ragnar` 是 R 语言中一个为构建检索增强生成（RAG） 工作流而设计的 tidy 工具包。它的核心理念是透明与可控，不把 RAG 封装成黑箱，而是让你能清晰检查每一个中间步骤的产出，从而构建可信的 RAG 系统。该包目前的最新稳定版本为 0.3.0，要求 R ≥ 4.3.0。
+
+
+### 1.核心设计理念
+
+
+ragnar 的设计哲学与 tidyverse 一脉相承：每一步操作都对应清晰的函数，中间结果（如分块后的文本、检索得分）都是可检查的 tibble 或数据框。这意味着当 RAG 系统表现不佳时，你可以回溯到“文档转换”“分块”“嵌入”或“检索”任何一个环节去定位问题，而不是面对一个无法调试的黑盒。
+
+
+### 2.核心功能模块与关键函数
+
+
+一个典型的 ragnar 工作流可以概括为 “摄取 → 分块 → 嵌入/存储 → 检索 → 增强生成” 五个阶段。
+
+
+#### 2.1.文档摄取与转换
+
+
+ragnar 借助 `MarkItDown` 将多种格式统一转为 Markdown，支持的输入包括 网页、PDF、Office 文档、图片（OCR）甚至 YouTube 视频转录文本。
+
+
+- `read_as_markdown()`：核心转换函数，接受文件路径或 URL，输出结构化的 Markdown 文档对象。
+- `ragnar_find_links()`：从一个起始网页发现并收集同域下的所有链接，方便批量摄取整个站点。
+
+
+#### 2.2.语义感知分块
+
+
+分块质量直接影响检索效果。`markdown_chunk()` 的设计目标是在语义边界处切分，并自动将每个块与其所属的标题（heading）关联起来，作为上下文的一部分保留。
+
+
+``` r
+chunks <- page |>
+  read_as_markdown() |>
+  markdown_chunk()
+```
+
+
+在需要精确控制时，你可以通过 `segment_by_heading_levels` 参数按特定标题层级切分（例如把每个 H3 标题下的内容作为一个独立块），这在处理结构规整的网页（如工作坊列表）时非常有效。
+
+
+#### 2.3.嵌入生成与 DuckDB 存储
+
+
+ragnar 默认使用 DuckDB 作为本地存储后端，无需额外部署向量数据库即可开始工作。
+
+
+- `ragnar_store_create()`：创建或连接一个 `RagnarStore`。关键参数 `embed` 是一个函数，指定用哪个模型生成嵌入向量。
+- `ragnar_store_insert()`：将分块后的数据框插入存储，自动为每个块计算并保存嵌入向量。
+- `ragnar_store_build_index()`：为存储构建检索索引，这是后续向量搜索和关键词搜索的前提。
+
+
+嵌入提供方方面，ragnar 支持 OpenAI（`embed_openai()`）、Ollama（`embed_ollama()`，适合本地/离线场景），以及 Azure OpenAI 和 Snowflake Cortex。
+
+
+#### 2.4.混合检索
+
+
+`ragnar_retrieve()` 是高层检索入口，它同时执行向量相似度搜索（VSS）和 BM25 关键词搜索，然后对结果去重和去重叠（`chunks_deoverlap()`）。
+
+
+这种混合策略的动机很实际：向量搜索擅长捕捉概念相似的表述，而 BM25 在匹配精确的错误码、产品名、文件名或代码符号时表现更好，两者互补。你也可以分别调用 `ragnar_retrieve_vss()` 和 `ragnar_retrieve_bm25()` 来单独检查两条检索路径的效果。
+
+
+#### 2.5.与 `ellmer` 集成：让 LLM 按需检索
+
+
+ragnar 与 tidyverse 的 LLM 交互包 `ellmer` 深度集成。通过 `ragnar_register_tool_retrieve()`，你可以将检索能力注册为 `ellmer` 聊天对象的一个“工具”，LLM 会在回答问题时自主决定何时调用检索，并将检索到的块作为上下文来生成答案。
+
+
+``` r
+chat <- ellmer::chat_openai(
+  system_prompt = "回答时仅使用检索工具返回的信息。如果文档中没有答案，请如实说明。"
+)
+ragnar_register_tool_retrieve(chat, store, top_k = 5)
+chat$chat("如何在 R 中按条件筛选数据框？")
+```
+
+
+#### 2.6.新版本的改进
+
+
+- 并行摄取：`ragnar_store_ingest()` 利用 `mirai` 并行化文档准备步骤（读取、分块、嵌入），大幅提升大规模语料的摄取速度。
+- 多查询检索：`ragnar_retrieve()` 现在可以接受一个查询向量，允许你同时传入语义导向和关键词导向的查询，并自动去重。
+- MCP 服务：`mcp_serve_store()` 可以将 RagnarStore 暴露为 MCP 工具，供外部 MCP 客户端（如 Claude Code、Codex CLI）直接查询。
+
+
+### 3.综合应用案例
+
+
+下面以 InfoWorld 教程中的“Workshops for Ukraine”场景为基础，展示一个从零构建的完整 RAG 应用。目标：用户能用自然语言询问“有哪些提升 R 数据可视化技能的工作坊？”，系统从工作坊网页中检索相关段落并生成带依据的回答。
+
+
+#### 步骤 1：环境准备
+
+
+``` r
+# 安装核心包（建议使用开发版本以获得最新功能）
+pak::pak(c("tidyverse/ragnar", "tidyverse/ellmer"))
+
+
+library(ragnar)
+library(ellmer)
+library(dplyr)
+library(stringr)
+
+
+# 配置 OpenAI API 密钥（embedding 和 chat 都需要）
+Sys.setenv(OPENAI_API_KEY = "your-api-key-here")
+```
+
+
+#### 步骤 2：摄取文档并语义分块
+
+
+工作坊列表页面结构规整，每个工作坊对应一个 H3 标题。利用这一结构进行按标题层级分块，可以确保每个块恰好对应一个工作坊的描述，避免跨工作坊的语义混杂。
+
+
+``` r
+workshop_url <- "https://sites.google.com/view/dariia-mykhailyshyna/main/r-workshops-for-ukraine"
+
+
+ukraine_chunks <- workshop_url |>
+  read_as_markdown() |>
+  markdown_chunk(
+    target_size = NA,                # 不按固定大小切分，完全由标题层级决定
+    segment_by_heading_levels = 3    # 在 H3 处切分，每个工作坊成一个块
+  ) |>
+  filter(str_starts(text, "### "))   # 保留真正的工作坊条目
+```
+
+
+此时 `ukraine_chunks` 是一个数据框，每行是一个工作坊的文本，同时携带了 `context`（所属标题）等元信息。
+
+
+#### 步骤 3：创建 Store、嵌入并建索引
+
+
+``` r
+store <- ragnar_store_create(
+  location = "ukraine_workshops.duckdb",
+  embed = \(x) ragnar::embed_openai(x, model = "text-embedding-3-small")
+)
+
+
+ragnar_store_insert(store, ukraine_chunks)
+ragnar_store_build_index(store)
+```
+
+
+`ragnar_store_insert()` 在写入块的同时自动生成嵌入向量；`ragnar_store_build_index()` 构建检索所需的索引，这一步不能遗漏，否则检索将无法返回结果。
+
+
+#### 步骤 4：检索并检查中间结果
+
+
+在接入 LLM 之前，先直接检索并亲眼确认返回的块是否相关。这是 ragnar“透明”理念的直接体现。
+
+
+``` r
+query <- "哪些工作坊可以帮助提升 R 数据可视化技能？"
+
+
+retrieved <- ragnar_retrieve(store, query, top_k = 3)
+
+
+# 检查检索到的块：来源、得分、文本内容
+retrieved |>
+  select(origin, cosine_distance, bm25, text) |>
+  print(width = Inf)
+```
+
+
+`ragnar_retrieve()` 返回的 tibble 包含 `cosine_distance`（向量距离）、`bm25`（关键词得分）以及原始文本，你可以据此判断检索质量。如果结果不理想，应回到步骤 2 调整分块策略，或检查文档转换质量。
+
+
+#### 步骤 5：接入 LLM 生成有依据的回答
+
+
+最后，将检索能力注册为 `ellmer` 聊天对象的工具，让 LLM 在回答时自主调用检索，并基于返回的块生成答案。
+
+
+``` r
+chat <- ellmer::chat_openai(
+  system_prompt = paste(
+    "你是一个 R 工作坊助手。",
+    "回答时仅使用检索工具返回的信息。",
+    "在回答中注明所依据的工作坊名称或来源链接。",
+    "如果检索结果不足以回答问题，请明确说明。"
+  ),
+  model = "gpt-4.1-mini"
+)
+
+
+ragnar_register_tool_retrieve(chat, store, top_k = 5)
+
+
+response <- chat$chat(query)
+cat(response)
+```
+
+
+当 `ragnar_register_tool_retrieve()` 被调用后，`ellmer` 会在适当时机触发对 `store` 的检索，并将结果喂给模型。系统提示中的“仅使用检索结果”和“注明来源”约束，有助于降低幻觉风险，并使回答可追溯。
+
+
+### 4.小结
+
+
+`ragnar` 的价值在于它把 RAG 从“一次调用”拆解为一条可观察、可干预的管道：文档如何被转换、块如何切分、嵌入用哪个模型、检索分数如何分布、最终模型看到了什么——每一个环节都有对应的函数和返回值可供检查。这使得构建和调试 RAG 系统从依赖直觉的黑盒实验，转变为可以系统性归因和改进的工程实践。上述案例展示了最小可工作的完整闭环，实际部署时还可以在此基础上叠加元数据过滤（如按部门或版本筛选）、用 `ragnar_store_inspect()` 或 Embedding Atlas 可视化探索嵌入空间，以及通过 `mcp_serve_store()` 将存储暴露给外部工具。
+
